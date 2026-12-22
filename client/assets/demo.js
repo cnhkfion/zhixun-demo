@@ -399,7 +399,7 @@ async function insightDemo(path, params, method, body, db) {
   const previousAverage = average(same.map(r=>old.get(r.siteCode)))
   const previousPeriod = calendar(compared.year,compared.period)
   const trend = {available:!!same.length,previousPeriod,currentAverage,previousAverage,
-    change:same.length?round2(currentAverage-previousAverage):null,matchedStores:same.length,
+    change:same.length?round2(same.reduce((total,row)=>total+Number(row.score)-Number(old.get(row.siteCode).score),0)/same.length):null,matchedStores:same.length,
     reason:same.length?'按两个期间都有可比成绩的相同门店计算。':'两个期间没有可比的同店成绩，无法判断趋势。'}
   const byItem = new Map(), candidates = []
   let detailStores = 0, affectedStores = 0, pairedStores = 0
@@ -658,7 +658,7 @@ function demoRemedy(path,params,method,body,db,t){
  let name=action
  if(['reply-drafts','replies','cannot-fix-requests'].includes(action)){
   const draft=action==='reply-drafts',cannot=action==='cannot-fix-requests'
-  const record={id:Date.now(),...body,replyType:cannot?'cannot_fix':'normal',status:draft?'draft':'submitted',createdAt:now,submittedAt:draft?null:now,attachments:(body.attachmentIds||[]).map(id=>({id,name:'模拟凭证'}))}
+  const record={id:Date.now(),...body,roundNo:1+t.replies.filter(r=>r.status!=='draft').length,replyType:cannot?'cannot_fix':'normal',status:draft?'draft':'submitted',createdAt:now,submittedAt:draft?null:now,attachments:(body.attachmentIds||[]).map(id=>({id,name:'模拟凭证'}))}
   t.replies=[...t.replies.filter(x=>x.status!=='draft'),record]
   if(!draft){t.status=cannot?'cannot_fix_pending':'pending_review';t.demoReply=[body.reason,body.method,body.cannotFixReason,body.alternativeMeasure].filter(Boolean).join('。');t.latestSubmittedAt=now}
   name=draft?'reply.draft':cannot?'cannot_fix.request':'reply.submit'
