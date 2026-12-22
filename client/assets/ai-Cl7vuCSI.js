@@ -1,0 +1,1 @@
+import{a as i,g as o}from"./audit-S3xYje8e.js";const r=()=>i("/ai/status");function e(t,a){if(!["portfolio","review","field"].includes(t))throw new Error("未知辅助功能");return o("/ai/"+t,a)}export{r as a,e as b};

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="application-name" content="rt-sop-tour">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050507">
+<title>智巡｜AI 驱动的门店标准化稽核与风险洞察平台</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23d1193c'/%3E%3Cpath d='M9 16v-6h7m8 0h7v6M9 24v6h7m8 0h7v-6M14 19l5 5 8-9' stroke='white' fill='none' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/zhixun-demo/client/assets/tour.css">
+<link rel="stylesheet" href="/zhixun-demo/client/assets/visit.css"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; frame-src 'self' blob:; media-src 'self' blob:; object-src 'none'; form-action 'none'; base-uri 'none'"><script src="/zhixun-demo/client/assets/demo.js"></script><style>.movie-note{display:block;margin:8px 0;color:#71717a;font-size:14px}</style></head>
+<body>
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="mark" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="url(#logoRed)"/><path d="M9 16v-6h7m8 0h7v6M9 24v6h7m8 0h7v-6M14 19l5 5 8-9" stroke="white" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<linearGradient id="logoRed" x2=".8" y2="1"><stop stop-color="#ff4054"/><stop offset="1" stop-color="#bf0730"/></linearGradient>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4a1 1 0 0 1 1.6-.8l13.1 8a1 1 0 0 1 0 1.6l-13.1 8A1 1 0 0 1 6 20Z"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+</svg>
+<header id="head"><div class="wrap flex">
+<a class="brand" href="#top"><svg><use href="#mark"/></svg>智巡</a>
+<button id="aboutMenu" aria-expanded="false" aria-controls="nav" aria-label="展开导航"><i></i><i></i></button>
+<nav id="nav"><a href="#film">产品短片</a><a href="#try">系统体验</a><a href="#ai">AI 辅助稽核</a><a href="#value">效能与复用</a><a href="#security">数据安全</a><a href="#story">幕后手记</a></nav>
+<a class="enter" href="/zhixun-demo/pages/field/workbench/" target="_blank" rel="noopener">打开工作台 <svg class="ico"><use href="#out"/></svg></a>
+<div id="guideBar" hidden><button aria-label="上一步" id="backStep">‹</button><button id="tourNow" title="回到当前步骤"></button><button id="nextStep"></button><button id="stopTour" aria-label="退出快速体验">×</button></div>
+</div></header>
+<main id="top">
+<section class="hero">
+<div class="pitch">
+<h1>一条 SOP 标准，<wbr><span>如何走进每一家门店？</span></h1>
+<p>AI 驱动的门店标准化稽核与风险洞察平台</p>
+<div class="actions"><button class="pill light" id="quickLaunch">60 秒快速体验 <svg class="ico"><use href="#arrow"/></svg></button><button class="pill glass" id="playHero"><svg class="ico"><use href="#play"/></svg>观看影片 <small>03:30</small></button></div>
+</div>
+<div class="art">
+<canvas id="silk" aria-hidden="true"></canvas>
+<div class="product">
+<div class="laptop"><div class="bezel"><div class="display" id="display">
+<div id="heroReport">
+<div class="miniside"><strong><svg><use href="#mark"/></svg>智巡</strong><div id="miniNav"></div><small>门店 SOP 稽核</small></div>
+<div class="miniMain">
+<div class="miniTop"><b>全国稽核报告</b><span>2026 年全年　⌄</span></div>
+<div class="miniKpis"><div>平均得分率<b>75.29<em>%</em></b><small>同店 ↑ 3.67 个百分点</small></div><div>查核门店<b>48<em> 家</em></b><small>覆盖 4 个大区</small></div><div>低于 60 分<b>5<em> 家</em></b><small>占比 10.4%</small></div><div>异常条目<b>593<em> 项</em></b><small>店均 12.35 项</small></div></div>
+<div class="miniPlots"><div><strong>月度得分趋势</strong><div id="miniCurve"></div></div><div><strong>大区对比</strong><div id="miniBars"></div></div></div>
+<button id="spot" onclick="openRisk()"><svg class="ico" viewBox="0 0 24 24"><path d="M10 2Q10 11 1 12Q10 13 10 22Q11 13 20 12Q11 11 10 2ZM19 1v6m-3-3h6"/></svg><b>复查线索</b> 商品新鲜度连续两轮失分的门店有 10 家。<span>查看明细　›</span></button>
+</div></div>
+<img src="/zhixun-demo/shots/plan.png" id="deckpic" alt="" hidden>
+<button id="picture" aria-label="打开全国稽核报告"></button></div></div>
+<div class="metal"></div></div>
+<button class="handset" aria-label="体验手机现场查核" onclick="jump(1)"><img src="/zhixun-demo/shots/mobile.png" alt="苏州园区测试店现场查核"></button>
+</div>
+</div>
+<div class="sceneBar"><div id="scenes" aria-label="选择产品画面"></div></div>
+</section>
+<section id="film" class="chapter"><div class="wrap filmGrid">
+<div><div class="tag">产品影片　·　<span id="filmMode">03:30</span></div><h2>从手工查核，<br>到一套系统。</h2>
+<p>从排计划、抄样本到算分、写报告，过去靠手工传递。现在，现场只记一次，报告和整改都能回查。</p><small class="movie-note">影片与互动体验使用不同的模拟计分示例。</small>
+<button type="button" id="filmPlay" aria-controls="movie">播放影片</button>
+<div id="chapters" aria-label="进入影片中的产品体验"><button onclick="jump(1)">现场查核 <span>↗</span></button><button onclick="openRisk()">风险分析 <span>↗</span></button><button onclick="visitAnalysis(6)">整改复核 <span>↗</span></button></div></div>
+<div class="cinema"><video controls playsinline preload="metadata" id="movie" aria-label="一条 SOP 标准，如何走进每一家门店？" poster="/zhixun-demo/zhixun-poster.jpg" src="/zhixun-demo/zhixun-film.mp4"></video></div></div></section>
+<section id="gallery"></section>
+<section class="chapter" id="try"><span id="quick" aria-hidden="true"></span><div class="wrap"><div class="flex heading"><div><div class="tag">原系统体验　·　模拟数据</div><h2>从计划到整改，亲手走一遍。</h2></div><div class="modeTools"><a href="#gallery">六个场景 ↑</a><button id="startWalk">60 秒快速体验 →</button><div class="device"><button onclick="device(false)" aria-pressed="true">电脑视图</button><button onclick="device(true)" aria-pressed="false">手机视图</button></div></div></div><div class="tabs" id="modules" aria-label="系统功能"></div>
+<div id="manual"><span><b>过去</b><span id="beforeText"></span></span><svg class="ico"><use href="#arrow"/></svg><span><b>智巡</b><span id="afterText"></span></span></div><div class="deck" id="deck"><div id="walkStatus" hidden><b></b><span></span></div><div class="toolbar flex"><p id="hint"></p><div class="tools"><button id="expand" onclick="expand()">全屏操作</button><a id="separate" target="_blank" rel="noopener">独立打开</a></div></div><div class="screen" id="screen"><iframe title="门店稽核系统 · 模拟数据" id="live"></iframe></div></div><div class="flex below note"><span>48 家虚构门店，另设现场和整改测试店。演示规则及分值均为模拟，操作仅保留在当前浏览器，请勿输入真实资料或选择真实照片。</span><button onclick="reloadStep()">返回本环节起点</button></div></div></section>
+
+<section id="ai" class="chapter night"><div class="wrap"><div class="twocol"><div><div class="flex"><div class="tag">AI 辅助稽核</div><button id="playAI"></button></div>
+<h2 class="aiTitle">用查核记录，<span class="answerLine">回答管理问题。</span></h2>
+<div id="asks"></div>
+<p id="modelRole"></p><small>当前使用模拟数据和规则演示。请勿使用真实资料或照片。</small>
+</div><div id="assistant"><div class="aihead"><span class="ready" id="ready">连接测试库</span><select aria-label="分析大区" id="region"><option value="">全国</option><option>华东</option><option>华南</option><option>华北</option><option>华中</option></select></div><form id="labelBox" hidden><label for="pack">修改包装文字，试试不同日期</label><textarea id="pack" required maxlength="4096">生产日期 2026-11-18
+保质期 30天
+到期日 2026-12-18</textarea><button class="btn">提取字段</button></form><div id="answer" aria-live="polite"><h3 id="headline"></h3><div id="sampledata"></div><p id="summary"></p><button id="drill"></button><details><summary>查看分析依据</summary><p id="proof"></p></details></div><p class="error" id="askerror" role="alert"></p><div id="askControls"><form id="queryBox" onsubmit="submitQ(event)"><div class="question"><input required maxlength="500" type="text" id="question" aria-label="输入稽核问题" placeholder="本期覆盖多少家门店？"><button class="btn" type="submit">提问</button></div></form><div class="pick"><button onclick="demoAsk(this.textContent)">商品新鲜度连续失分的是哪几家店？</button><button onclick="demoAsk(this.textContent)">下一轮应该优先复查哪些门店？</button></div></div></div></div>
+</div></section>
+<section id="risk" class="chapter soft"><div class="wrap">
+<div class="tag">风险洞察　·　两轮模拟查核</div>
+<h2>哪几家店，值得再查一次？</h2>
+<p class="desc">总分上升，也可能在同一项目上再次失分。选一家门店对照两轮记录，再决定下一次去哪里。</p>
+<div id="traceRoot"></div>
+<div class="underLab"><button onclick="visitAnalysis(7)">换个问题，试试智能问数 ›</button><button onclick="jump(2)">查看全国稽核报告 ↗</button></div>
+</div></section>
+<section id="value" class="chapter soft"><div class="wrap">
+<div class="flex"><div class="tag">管理效能</div><a class="jumpMore" href="#reuse">体验跨部门复用 ↓</a></div><h2>省下时间之后，<span class="phrase">还改变了什么？</span></h2>
+<div class="tabs" id="benefits" aria-label="五个层次的管理价值"></div>
+<div class="impact twocol" id="effort"><div><h3>仅报告编制，每年能省多少时间？</h3><p>按店设置查核条件、整本上传抽样表、到店直接填写，多个环节都减少了重复操作。</p>
+<div class="number"><span class="big" id="hours"></span> 小时 / 年</div><p id="days"></p><div class="metric" id="bars"></div></div><div class="calc"><h4>调整测算假设</h4><div id="ranges"></div><div class="line"><small>每店节省 × 店次 ＋ 每月节省 × 12</small><button onclick="resetCalc()">重置</button></div></div></div>
+<div class="impact twocol" id="quality" hidden></div><div class="impact twocol" id="closure" hidden></div>
+<div class="impact twocol sideCase" hidden><div><h3>总分提高了，风险就变小了吗？</h3><p>把同一门店的两次结果按条款对齐，团队能更准确地决定复查范围。连续失分只意味着需要核对，判断整改效果还要看期间证据。</p><button class="inspect" onclick="openRisk()">对照两轮查核 ›</button></div><div class="calc" id="valueExample"></div></div>
+<div class="impact twocol sideCase" hidden><div><h3>换一个团队，经验还能留下来吗？</h3><p>把资深同事的抽样方法、现场填法、扣分口径和复测要求写进模板。新同事有据可循，其他部门也可以沿用同一套流程。</p><button class="inspect" onclick="openReuse(1)">试用防损检查模板 ›</button></div><div class="calc"><h4>可以沿用的能力</h4><div class="caseLines"><span>维护清单</span><span>现场填写</span><span>自动计算</span><span>生成报告</span><span>跟踪整改</span><span>复测验收</span></div></div></div>
+<p class="basis" id="basis"></p></div></section>
+<section class="chapter soft" id="reuse"><div class="wrap"><div class="tag">跨部门复用</div><h2>同一套流程，<span class="phrase">换个部门也能用。</span></h2><p class="desc">切换到防损或维保，修改检查项、录入现场结果，再把报告里的异常交给责任人处理。</p>
+<div id="reuseRoot"></div></div></section>
+<section id="security" class="chapter"><div class="wrap">
+<div class="tag">数据安全与权限管理</div><h2>同一份数据，<span class="phrase">不同的可见范围。</span></h2>
+<div class="securityGrid"><div><p class="desc">按岗位分配操作权限，按组织和任务限定数据范围。切换角色，查看同一批模拟门店的授权差异。</p>
+<div id="who" aria-label="权限角色示例" class="tabs"></div><div id="permitInfo"></div></div>
+<div id="accessExample" aria-live="polite"><div class="line"><b id="permRole"></b><small>角色权限示例</small></div><div id="storeCount"></div><div id="regionGrid"></div><div class="legend"><i></i>可见 <i></i>未授权</div><div class="line"><button id="probeAccess">尝试查看华北门店</button><span id="permResult"></span></div></div></div>
+<div class="guardLines"><article><h3>数据按需使用</h3><p>管理简报使用汇总指标。辅助复核提取必要的凭证状态，原始记录留在业务系统。</p></article>
+<article><h3>关键操作分权</h3><p>门店负责整改，验收人核对证据。AI 可以提出建议，签发和验收由授权人员决定。</p></article>
+<article><h3>处理过程可追溯</h3><p>从报告扣分项回到原始发现，逐次核对整改回复、随附凭证和验收结果。</p></article></div>
+</div></section>
+<section class="chapter night" id="story" aria-labelledby="endTitle">
+<div class="wrap journal">
+<div class="journal-title">
+<div class="tag">幕后手记</div>
+<h2 id="endTitle">一个稽核人，<br><span>如何用 AI 做出智巡？</span></h2>
+</div>
+<div class="journal-text">
+<p>现场已经记下的问题，<span>为什么写报告、</span>跟进整改时还得再抄一遍？</p>
+<p>我把日常稽核流程讲给 AI，和它一起设计界面，做出了<strong>智巡</strong>的原型。AI 帮我写代码、做测试。我按门店的实际场景反复试用，既看操作顺不顺手，也看结果是否符合稽核标准。</p>
+<p>做<strong>产品影片</strong>时，我决定从手工稽核讲起，让管理者看清智巡改变了什么。AI 帮我完成了脚本、分镜、配音和剪辑。</p>
+<p>最后，我和 AI 一起做了<strong>这个网站</strong>。我设计了从计划到整改的体验路线，AI 帮我把智巡接进来，让你也能亲手走一遍。</p>
+</div>
+<a class="journal-open" href="/zhixun-demo/pages/field/workbench/" target="_blank" rel="noopener">进入智巡工作台 <svg class="ico"><use href="#out"/></svg></a>
+</div></section>
+</main>
+<footer><div class="wrap flex"><span>智巡　/　AI 效能之星大赛 · 互动体验版</span><a href="#top">回到顶部 ↑</a></div></footer>
+<script src="/zhixun-demo/client/assets/tour.js"></script>
+<script src="/zhixun-demo/client/assets/trace.js"></script>
+<script src="/zhixun-demo/client/assets/reuse-demo.js"></script>
+<script src="/zhixun-demo/client/assets/gallery.js"></script>
+<script src="/zhixun-demo/client/assets/experience.js"></script>
+</body></html>

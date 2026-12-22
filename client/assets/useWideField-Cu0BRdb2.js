@@ -1,0 +1,1 @@
+import{r as o,A as a,o as i}from"./index-D3doCWRf.js";function d(){const e=window.matchMedia("(min-width: 900px)"),n=o(e.matches),t=()=>{n.value=e.matches};return a(()=>e.addEventListener("change",t)),i(()=>e.removeEventListener("change",t)),n}export{d as u};

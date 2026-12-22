@@ -1,0 +1,90 @@
+/* System visit */
+.modeTools{display:flex;align-items:center;gap:20px;font-size:14px}
+.modeTools a,.jumpMore,#startWalk{font-size:14px;color:#ba1035;font-weight:570}
+.modeTools a{color:#52525e}
+#walkStatus{background:#fff5f6;display:flex;align-items:center;gap:14px;color:#47242d;font-size:15px;padding:12px 20px;border-bottom:1px solid #e8dee0}
+#walkStatus b{color:#c7153a;white-space:nowrap}
+.touring~main #try{padding:32px 0}
+.touring~main #try .heading h2{font-size:clamp(23px,2.1vw,36px)}
+.touring~main #try .heading .tag{font-size:14px;margin-bottom:6px}
+.touring~main #try .modeTools>a,.touring~main #startWalk,.touring~main #hint,.touring~main #manual{display:none}
+.touring~main #try #modules{margin:14px 0}
+.touring~main #deck:not(.full){position:relative}
+.touring~main #deck:not(.full) .toolbar{position:absolute;right:0;top:0;height:48px;border:none}
+.touring~main #deck:not(.full) #walkStatus{padding-right:190px;min-height:48px}
+.touring~main #deck:not(.full) .screen{height:clamp(460px,64svh,850px)}
+.touring~main #ai .twocol>div:first-child{display:block}
+section#ai.chapter{padding:clamp(54px,5vw,88px) 0;margin-top:0;background:#09090c}
+section#ai h2.aiTitle{font-size:clamp(30px,2.75vw,46px);line-height:1.26;margin:20px 0 29px}
+#value .jumpMore{margin-bottom:12px}
+#head #nav a[aria-current=location]{color:#ff9ba8}
+#head #guideBar #nextStep{font-size:14px}
+
+#try{position:relative}#try>#quick{position:absolute;top:0;left:0;pointer-events:none}
+.answerLine{display:inline-block}
+@media(max-width:1050px){
+ .modeTools{flex-wrap:wrap;gap:12px}
+ #try .heading{align-items:start;flex-wrap:wrap}
+}
+@media(max-width:850px){
+ .modeTools{margin-top:4px}
+ .touring~main #try .modeTools{display:none}
+}
+@media(max-width:670px){
+ #head.touring .brand{font-size:0;gap:0}
+ #head #guideBar #nextStep{padding-inline:10px;font-size:13px}
+ #head #guideBar #backStep,#head #guideBar #stopTour{width:21px}
+ #head #guideBar{flex:1;justify-content:space-between}
+ #walkStatus,.touring~main #deck:not(.full) #walkStatus{font-size:13px;min-height:unset;padding:10px 13px;gap:9px}
+ .touring~main #deck:not(.full) .toolbar{position:static;height:auto;padding:8px 12px}
+ .touring~main #try{padding-top:18px}.touring~main #try .tag{display:none}
+ .touring~main #try #modules{margin:10px 0}
+ .touring~main #try #modules button{padding-block:7px}
+ #ai h2.aiTitle{margin:12px 0 16px;font-size:25px}
+}
+@media(max-width:360px){#head #guideBar #tourNow{font-size:12px}#head .wrap{gap:2px}#head #guideBar #nextStep{padding:5px 7px}}
+
+/* 幕后手记 */
+#story{
+ background:radial-gradient(ellipse at 12% 110%,#450e1d77,transparent 62%),#09090c;
+ display:grid;
+ align-items:center;
+ min-height:min(calc(100svh - 128px),940px);
+ padding:clamp(72px,6.5vw,104px) 0;
+}
+.journal{
+ display:grid;
+ grid-template-columns:43fr 50fr;
+ grid-template-rows:auto 1fr;
+ align-items:start;
+ column-gap:7%;
+}
+.journal-title .tag{margin-bottom:22px;letter-spacing:.09em}
+.journal-title h2{font-size:clamp(32px,3.65vw,53px);line-height:1.26;letter-spacing:-.048em}
+.journal-title h2 span{display:inline-block;white-space:nowrap}
+.journal-text{grid-area:1/2/3;max-width:33em}
+#story .journal-text p{margin:0;max-width:none;color:#c4c3ca;font-size:clamp(16px,1.25vw,18px);line-height:1.9;text-wrap:pretty}
+#story .journal-text p+p{margin-top:1.15em}
+#story .journal-text p:first-child{font-size:clamp(19px,1.55vw,23px);line-height:1.68;text-wrap:balance;letter-spacing:-.012em;font-weight:530;color:#fafafa}
+#story .journal-text p:first-child span{white-space:nowrap}
+.journal-text strong{color:#fafafa;font-weight:600}
+.journal-open{justify-self:start;display:inline-flex;gap:6px;align-items:center;font-size:15px;font-weight:550;margin-top:30px;min-height:40px;color:var(--rose)}
+.journal-open .ico{width:16px;transition:transform .2s}
+.journal-open:hover{color:#ffb8c3}
+.journal-open:hover .ico{transform:translate(2px,-2px)}
+@media(max-width:850px){
+ #story{padding:62px 0 46px}
+ .journal{display:block;max-width:565px}
+ .journal-title .tag{margin-bottom:13px}
+ .journal-title h2{font-size:clamp(27px,7.95vw,45px);line-height:1.23}
+ .journal-text{margin-top:29px}
+ #story .journal-text p{line-height:1.8}
+ #story .journal-text p:first-child{font-size:19px}
+ .journal-open{margin-top:18px}
+}
+@media(max-width:480px){
+ #story{padding:46px 0 32px;min-height:calc(100svh - 119px)}
+ #story .journal-text p{font-size:15px}
+ #story .journal-text p:first-child{font-size:18px}
+ #story .journal-text p+p{margin-top:1em}
+}
