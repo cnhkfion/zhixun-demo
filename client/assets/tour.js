@@ -33,18 +33,12 @@ function ask(){return !edited||confirm('切换将离开当前页面。请确认�
 function show(i){if(!ask())return false;idx=i;edited=false;showManual(i);el('hint').textContent=steps[i][3];frame.src='/zhixun-demo/pages/field/'+steps[i][2].replace(/^([^?]+)/,'$1/');el('separate').href=location.origin+frame.getAttribute('src');return true}
 el('separate').addEventListener('click',()=>{try{const u=frame.contentWindow.location;if(u.origin===location.origin&&u.pathname.startsWith('/zhixun-demo/pages/field/'))el('separate').href=u.href}catch{}})
 function reloadStep(){show(idx)}
-frame.onload=()=>{try{frame.contentDocument.addEventListener('input',()=>{if(!frame.contentWindow.location.pathname.replace(/\/$/,"").endsWith("report-center") && frame.contentDocument.activeElement?.closest("form,textarea,[contenteditable]"))edited=true},true)}catch{}}
+frame.onload=()=>{try{frame.contentDocument.addEventListener('input',()=>{if(!frame.contentWindow.location.pathname.endsWith("report-center") && frame.contentDocument.activeElement?.closest("form,textarea,[contenteditable]"))edited=true},true)}catch{}}
 function device(m){el('screen').classList.toggle('mobile',m);all('.device button').forEach((b,i)=>b.setAttribute('aria-pressed',Number(m)===i))}
 function expand(){let on=el('deck').classList.toggle('full');el('expand').textContent=on?'退出全屏':'全屏操作';document.body.style.overflow=on?'hidden':''}
 function esc(e){if(e.key==='Escape'&&el('deck').classList.contains('full'))expand()}
 document.addEventListener('keydown',esc);frame.addEventListener('load',()=>{try{frame.contentDocument.addEventListener('keydown',esc)}catch{}})
-function atModule(){
- try{
-  const page=new URL(frame.contentWindow.location.href),target=new URL(frame.src)
-  return page.origin===target.origin&&page.pathname.replace(/\/$/,'')===target.pathname.replace(/\/$/,'')&&[...target.searchParams].every(([k,v])=>page.searchParams.get(k)===v)
- }catch{return false}
-}
-function go(i){el('movie').pause();if(i===idx&&!atModule()){if(!show(i))return}if(i!==idx)el('modules').querySelector('[data-module="'+i+'"]').click();if(idx===i)el('try').scrollIntoView()}
+function go(i){el('movie').pause();if(i===idx&&frame.contentWindow?.location.pathname+frame.contentWindow?.location.search!==frame.getAttribute('src').replace(/\/(?=\?|$)/,'')){if(!show(i))return}if(i!==idx)el('modules').querySelector('[data-module="'+i+'"]').click();if(idx===i)el('try').scrollIntoView()}
 const flowOrder=[0,1,3,4,2,5]
 flowOrder.forEach(i=>{
  const b=document.createElement('button')
@@ -53,7 +47,6 @@ flowOrder.forEach(i=>{
  b.onclick=()=>{
    if(!show(i))return
    select('modules',i)
-   device(i===1 && el('head').classList.contains('touring'))
    if(el('head').classList.contains('touring'))syncGuide(flowOrder.indexOf(i))
  }
  el('modules').appendChild(b)
@@ -67,7 +60,7 @@ function demoAsk(q){questionBox.value=q;el('queryBox').requestSubmit()}
 function submitQ(event){event.preventDefault();if(!questionBox.value.trim())return;pauseAI();askData('query',questionBox.value.trim())}
 let handshake
 async function connect(){
- if(!handshake)handshake=fetch('/zhixun-demo/pages/field/workbench/',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('工作台连接未就绪')})
+ if(!handshake)handshake=fetch('/zhixun-demo/pages/field/workbench',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('工作台连接未就绪')})
  return handshake
 }
 intents.push('field','review','query')
@@ -189,7 +182,7 @@ async function askData(intent,question=''){
  plot.after(el('summary'));plot.replaceChildren();plot.className=special?intent:d.intent
  el('headline').textContent=question||apps[i][2]
  drill.textContent=['查看全国报告','查看风险项目','查看整体报告','核对查核记录','打开完整复查建议','进入现场查核','打开整改清单','查看整体报告'][i]+' ›'
- drill.onclick=()=>i===4?window.open('/zhixun-demo/pages/field/report-center/?assist=plan','_blank','noopener'):jump(i===5?1:i===6?4:2)
+ drill.onclick=()=>i===4?window.open('/zhixun-demo/pages/field/report-center?assist=plan','_blank','noopener'):jump(i===5?1:i===6?4:2)
  let summary=d.summary,proof=[d.scope,'2026 年模拟归档',...(d.evidence||[]),...(d.notes||[])].join(' · '),mode=d.mode==='ai'?'模型辅助':'规则分析'
  if(d.intent==='trace'){
  mode='同店同项比对'
@@ -277,7 +270,6 @@ function reportAt(area,assist=false){endGuide();
  const ticket=++regionTicket
  if(!show(2))return
  select('modules',2)
- device(false)
  el('try').scrollIntoView()
  if(!area&&!assist)return
  // Use the report's own filter so its breakdown, tables and exports share the same scope.
@@ -341,7 +333,7 @@ function calc(){
  })
  const amounts=[n*a,12*b],h=n*a+12*b
  el('hours').textContent=fmt(h)
- el('days').textContent='按每天 8 小时折算，约 '+fmt(h/8)+' 个工作日可用于现场核实和整改复查。'
+ el('days').textContent='预计节省约 '+fmt(h/8)+' 个工作日，按每天 8 小时折算。'
  el('bars').innerHTML=amounts.map((v,i)=>'<div class="line"><span>'+(i?'全国月报 · 12 份':'单店报告 · '+fmt(n)+' 份')+'</span><strong>'+fmt(v)+' 小时</strong></div><div class="bar '+(i?'red':'')+'"><div style="width:'+v/Math.max(...amounts,1)*100+'%"></div></div>').join('')
 }
 resetCalc()
