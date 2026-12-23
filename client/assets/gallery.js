@@ -98,7 +98,7 @@
   rail.addEventListener('scroll', update, { passive: true })
   window.addEventListener('resize', update, { passive: true })
   cards.forEach((card, idx) => {
-    card.onclick = () => window.jump(Number(card.dataset.step))
+    card.onclick = () => window.zxModule(Number(card.dataset.step))
     card.onkeydown = event => {
       const to = { ArrowRight: idx + 1, ArrowLeft: idx - 1, Home: 0, End: cards.length - 1 }[event.key]
       if (to === undefined || !cards[to]) return

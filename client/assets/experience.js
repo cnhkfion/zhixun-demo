@@ -1,17 +1,12 @@
 const movie=el('movie'),filmPlay=el('filmPlay')
 const pageTo=id=>{if(id!=='film')movie.pause();el(id).scrollIntoView({block:'start'})}
 function openRisk(region='',issue='商品新鲜度',code=''){
- pauseAI()
-
- window.showTrace(region,issue,code).then(()=>{
-   if(code&&innerWidth<900)el('traceCard')?.scrollIntoView({block:'start'})
- })
- pageTo('risk')
+ return window.zxDrill(region,issue,code)
 }
 function openReuse(n){window.showReuse(n);pageTo('reuse')}
 function visitAnalysis(n){
  pauseAI()
- if(n===7&&el('traceRegion'))el('region').value=el('traceRegion').value
+ if(n===7)el('region').value=''
  activate(n)
  pageTo('ai')
 }
@@ -49,19 +44,20 @@ function syncGuide(n){
  el('backStep').disabled=n===0
  el('backStep').style.visibility=n===0?'hidden':''
  el('tourNow').textContent=(n+1)+' / '+guide.length+'　'+guide[n][0]
- el('nextStep').textContent=n===guide.length-1?'完成体验':guide[n+1][0]+' →'
+ el('nextStep').textContent=n===guide.length-1?'看风险洞察 →':guide[n+1][0]+' →'
  el('walkStatus').hidden=false
  el('walkStatus').querySelector('b').textContent='第 '+(n+1)+' 步'
  el('walkStatus').querySelector('span').textContent=guide[n][1]
 }
 function stepGuide(n){
- if(!guide[n]){endGuide();return}
+ if(!guide[n]){endGuide();if(n===guide.length)window.zxRisk();return}
  const i=flowOrder[n]
  movie.pause()
- if(i!==idx || frame.contentWindow.location.pathname+frame.contentWindow.location.search!==frame.getAttribute('src').replace(/\/(?=\?|$)/,'')){
+ if(i!==idx || !atModule()){
   if(!show(i))return
   select('modules',i)
  }
+ device(i===1)
  syncGuide(n)
  if(el('deck').classList.contains('full'))expand()
  el('try').scrollIntoView({block:'start'})
@@ -80,6 +76,7 @@ el('stopTour').onclick=endGuide
 el('head').querySelector('.brand').addEventListener('click',endGuide)
 
 tabs('benefits',['作业效率','专业质量','组织管理','风险管理','企业能力'],i=>{
+ el('impactTitle').textContent=['把时间还给稽核人员。','让查核结论经得起复核。','看清每一项整改的进度。','优先复查反复失分的门店。','让个人经验成为团队标准。'][i]
  all('#value .impact').forEach((x,j)=>x.hidden=i!==j)
  el('basis').textContent=['仅估算报告编制工时，未扣除开发、培训和维护投入。','按可调整的假设估算报告质量变化，实际效果以同口径统计为准。','按可调整的假设估算整改时效。是否解决原问题，还要核实整改后的现场记录。','数据来自两轮模拟查核，供复查选店参考。',''][i]
 })
@@ -95,7 +92,7 @@ async function pairedExample(){
    add(target,'strong',cur.siteName+' · 商品新鲜度')
    for(const r of [prev(cur),cur])add(target,'p',r.date+'　总得分率 '+fmt(r.score)+'%　此项扣 '+fmt(get(r).deduct)+' 分')
    const b=add(target,'button','查看这家店的两轮记录 ›','inspect')
-   b.onclick=()=>{window.showTrace('','商品新鲜度',cur.siteCode);pageTo('risk')}
+   b.onclick=()=>window.zxDrill('','商品新鲜度',cur.siteCode)
  }catch{target.textContent='在风险洞察中选择同店、同项的两轮记录，查看这两次的得分和原始扣分说明。'}
 }
 pairedExample()
@@ -127,16 +124,17 @@ function routeHash(){
  const id=location.hash.slice(1)
  if(id==='ai')pageTo('ai')
  else if(id==='dual'||id==='why')pageTo('story')
- else if(id==='reports')jump(2)
+ else if(id==='reports')window.zxModule(2)
  else if(id==='quick')stepGuide(0)
- else if(['gallery','film','risk','reuse','security','try','value','story','top'].includes(id))pageTo(id)
+ else if(id==='gallery'||id==='features'){window.zxMap(id==='gallery');pageTo('features')}
+ else if(['roles','film','risk','reuse','security','try','value','story','top'].includes(id))pageTo(id)
 }
 window.addEventListener('hashchange',routeHash)
 if(location.hash){
  const initial=location.hash
  let interrupted=false
  for(const key of ['wheel','touchstart','pointerdown','keydown','hashchange'])window.addEventListener(key,()=>interrupted=true,{once:true})
- const initialSection={quick:'try',reports:'try',dual:'story',why:'story'}[initial.slice(1)]||initial.slice(1)
+ const initialSection={gallery:'features',quick:'try',reports:'try',dual:'story',why:'story'}[initial.slice(1)]||initial.slice(1)
  const place=()=>{if(!interrupted&&location.hash===initial)el(initialSection)?.scrollIntoView({behavior:'instant',block:'start'})}
  requestAnimationFrame(()=>{if(!interrupted){routeHash();place()}})
  window.addEventListener('load',()=>{
@@ -146,7 +144,7 @@ if(location.hash){
 }
 const sectionWatch=new IntersectionObserver(entries=>{
  for(const e of entries)if(e.isIntersecting){
-   all('#nav a').forEach(a=>{if(a.hash==='#'+({risk:'ai',reuse:'value',gallery:'try'}[e.target.id]||e.target.id))a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})
+   all('#nav a').forEach(a=>{if(a.hash==='#'+({reuse:'value',gallery:'features'}[e.target.id]||e.target.id))a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})
  }
 },{rootMargin:'-18% 0px -65%'})
 all('main>section').forEach(s=>sectionWatch.observe(s))
@@ -161,14 +159,15 @@ function miniReport(trend,bars){
  el('miniBars').innerHTML=bars.map(([name,n])=>'<span>'+name+'<i><em style="width:'+n+'%"></em></i><b>'+n.toFixed(2)+'</b></span>').join('')
 }
 miniReport([68.5, 79.5, 67.0, 72.0, 79.0, 71.5, 84.5, 78.0, 72.5, 83.5, 79.0, 68.5],[["华南", 77.17], ["华东", 77.17], ["华北", 73.83], ["华中", 73.0]])
-tabs('scenes',['全国看板','稽核计划','单店报告'],i=>{
- const [file,target]=[['report',2],['plan',0],['single',3]][i]
- el('heroReport').hidden=!!i
- el('deckpic').hidden=!i
- if(i)el('deckpic').src='/zhixun-demo/shots/'+file+'.png'
- el('picture').onclick=()=>jump(target)
- el('picture').setAttribute('aria-label','打开'+steps[target][0])
- if(!reduced.matches&&i)el('deckpic').animate([{opacity:.2,transform:'scale(1.035)'},{opacity:1,transform:'none'}],{duration:440})
+tabs('scenes',['风险洞察','全国报告','稽核计划','单店报告'],i=>{
+ const [file,target]=[['risk',-1],['report',2],['plan',0],['single',3]][i]
+ el('riskPreview').hidden=i!==0
+ el('heroReport').hidden=i!==1
+ el('deckpic').hidden=i<2
+ if(i>=2)el('deckpic').src='/zhixun-demo/shots/'+file+'.png'
+ el('picture').onclick=()=>i===0?window.zxRisk():window.zxModule(target)
+ el('picture').setAttribute('aria-label',i===0?'进入风险看板':'打开'+steps[target][0])
+ if(!reduced.matches)el(['riskPreview','heroReport','deckpic','deckpic'][i]).animate([{opacity:.66,transform:'scale(1.018)'},{opacity:1,transform:'none'}],{duration:320})
 })
 // Fine, overlapping ribbons rendered locally with the screen's own pixel density.
 ;(()=>{

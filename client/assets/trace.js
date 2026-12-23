@@ -220,6 +220,11 @@
     if(!result)throw Error('未找到该条款')
     return {...result,options}
   }
+  window.zxOverview=async()=>{
+    await load()
+    const rows=getView('',DEFAULT).options
+    return {rows,regions:data.regions.slice(),stores:rows[0].pairs.map(p=>p.cur)}
+  }
   window.traceSummary=async(area='',name=DEFAULT)=>{
     await load()
     const {total,current,count,hits,region,issue}=getView(area,name)
