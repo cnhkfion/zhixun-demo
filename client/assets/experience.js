@@ -32,13 +32,12 @@ document.addEventListener('click',event=>{
  if(event.target.closest('a[href^="#"]'))movie.pause()
 })
 document.addEventListener('keydown',e=>{if(e.key==='Escape')openMenu(false)})
-// A short, self-paced visit to the actual workbench. Keep the five stops inside the same iframe.
+// The four audit steps share the same labels and order as the module tabs.
 const guide=[
-  ['稽核计划','切到「按门店」，看看两个项目组如何安排门店。'],
-  ['现场查核','打开「查核说明与扣分标准」，对照手机上的填写要求。'],
-  ['单店报告','在已签发的测试报告中，查看扣分依据和关联整改。'],
-  ['整改跟进','从整改清单查看责任人和处理进度。'],
-  ['整体报告','打开「门店热力图」，点一家店，看全国排名和主要失分项。']
+  '切到「按门店」，看看两个项目组如何安排门店。',
+  '打开「查核说明与扣分标准」，对照手机上的填写要求。',
+  '点选热力图中的门店，查看单店报告里的全国排名和主要失分项。',
+  '打开整改清单，核对责任人、处理进度和验收凭证。'
 ]
 let guidePos=-1
 function syncGuide(n){
@@ -48,18 +47,18 @@ function syncGuide(n){
  el('guideBar').hidden=false
  el('backStep').disabled=n===0
  el('backStep').style.visibility=n===0?'hidden':''
- el('tourNow').textContent=(n+1)+' / '+guide.length+'　'+guide[n][0]
- el('nextStep').textContent=n===guide.length-1?'完成体验':guide[n+1][0]+' →'
+ el('tourNow').textContent=(n+1)+' / '+guide.length+'　'+steps[n][0]
+ el('nextStep').textContent=n===guide.length-1?'完成体验':steps[n+1][0]+' →'
  el('walkStatus').hidden=false
  el('walkStatus').querySelector('b').textContent='第 '+(n+1)+' 步'
- el('walkStatus').querySelector('span').textContent=guide[n][1]
+ el('walkStatus').querySelector('span').textContent=guide[n]
 }
 function stepGuide(n){
  if(!guide[n]){endGuide();return}
- const i=flowOrder[n]
+ const i=n
  movie.pause()
  if(i!==idx || frame.contentWindow.location.pathname+frame.contentWindow.location.search!==frame.getAttribute('src').replace(/\/(?=\?|$)/,'')){
-  if(!show(i))return
+  if(!show(i,i===2))return
   select('modules',i)
  }
  syncGuide(n)
@@ -127,7 +126,8 @@ function routeHash(){
  const id=location.hash.slice(1)
  if(id==='ai')pageTo('ai')
  else if(id==='dual'||id==='why')pageTo('story')
- else if(id==='heat')visitHeat();else if(id==='reports'){if(idx===2){if(show(2))pageTo('try')}else jump(2)}
+ else if(id==='heat')visitHeat()
+ else if(id==='reports')jump(2)
  else if(id==='quick')stepGuide(0)
  else if(['gallery','film','risk','reuse','security','try','value','story','top'].includes(id))pageTo(id)
 }
@@ -151,7 +151,7 @@ const sectionWatch=new IntersectionObserver(entries=>{
 },{rootMargin:'-18% 0px -65%'})
 all('main>section').forEach(s=>sectionWatch.observe(s))
 // The cover is a condensed rendering of the same simulated report; click through to the working app.
-el('miniNav').innerHTML=[5,0,1,2,4].map(i=>'<span><svg class="ico" viewBox="0 0 24 24"><path d="'+steps[i][4]+'"/></svg>'+ (i===2?'稽核报告':steps[i][0])+'</span>').join('')
+el('miniNav').innerHTML=[4,0,1,2,3].map(i=>'<span><svg class="ico" viewBox="0 0 24 24"><path d="'+steps[i][4]+'"/></svg>'+ steps[i][0]+'</span>').join('')
 function miniReport(trend,bars){
  const x=i=>24+i*(315/11),y=n=>106-(n-50)*1.95
  const pts=trend.map((v,i)=>x(i)+','+y(v)).join(' ')
@@ -161,8 +161,9 @@ function miniReport(trend,bars){
  el('miniBars').innerHTML=bars.map(([name,n])=>'<span>'+name+'<i><em style="width:'+n+'%"></em></i><b>'+n.toFixed(2)+'</b></span>').join('')
 }
 miniReport([68.5, 79.5, 67.0, 72.0, 79.0, 71.5, 84.5, 78.0, 72.5, 83.5, 79.0, 68.5],[["华南", 77.17], ["华东", 77.17], ["华北", 73.83], ["华中", 73.0]])
-tabs('scenes',['全国看板','稽核计划','单店报告'],i=>{
- const [file,target]=[['report',2],['plan',0],['single',3]][i]
+const previewScenes=[['report',2],['plan',0],['field',1]]
+tabs('scenes',previewScenes.map(([,target])=>steps[target][0]),i=>{
+ const [file,target]=previewScenes[i]
  el('heroReport').hidden=!!i
  el('deckpic').hidden=!i
  if(i)el('deckpic').src='/zhixun-demo/shots/'+file+'.png?v=0ad2dcd05f'

@@ -5,10 +5,9 @@
   const scenes = [
     [0, 'plan', '稽核计划', '两个团队，一份计划。', '按门店或项目组查看排期。'],
     [1, 'field', '现场查核', '到店，直接开查。', '对照预选样本，逐项记录异常。'],
-    [3, 'single', '单店报告', '每一分，都有依据。', '从单店成绩回看扣分明细。'],
-    [4, 'fix', '整改跟进', '整改，追到最后一步。', '核对回复和凭证，再决定是否验收。'],
-    [2, 'report', '整体报告', '全国表现，一图看清。', '从门店热力图查看单店排名和失分项。'],
-    [5, 'desk', '工作台', '今天，先做哪一件？', '从工作台接着处理待办。']
+    [2, 'report', '稽核报告', '从全国到一家店。', '点选门店，查看排名和失分明细。'],
+    [3, 'fix', '整改跟进', '整改，追到最后一步。', '核对回复和凭证，再决定是否验收。'],
+    [4, 'desk', '工作台', '今天，先做哪一件？', '从工作台接着处理待办。']
   ]
   const css = document.createElement('style')
   css.textContent = `
@@ -68,7 +67,7 @@
         <button type="button" aria-label="下一个场景" aria-controls="flow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button>
       </div>
     </div>
-    <div id="flow" role="group" aria-label="六个业务场景，选择卡片进入系统体验">
+    <div id="flow" role="group" aria-label="五个业务场景，选择卡片进入系统体验">
       ${scenes.map(([index, image, label, title, subtitle]) => `
       <button type="button" data-step="${index}" aria-controls="try">
         <small>${label}</small>

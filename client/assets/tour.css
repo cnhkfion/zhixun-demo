@@ -253,7 +253,7 @@ footer{font-size:13px;color:#98989e;padding:22px 0;background:#09090c;border-top
 .dualTop{gap:15px}.switch,#who{width:100%}.switch button,#who button{font-size:14px;flex:1;padding:9px 4px}
 #ai{margin-top:22px}#ai .twocol{gap:16px}#ai h3.aiTitle{font-size:23px;margin:12px 0 16px}#ai #asks button{font-size:13px}
 .underLab{gap:8px 14px;font-size:14px;align-items:start}
-#modules{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:16px}#modules button{padding:9px 0;font-size:14px}
+#modules{display:flex;justify-content:space-between;gap:0;margin-top:16px}#modules button{padding:9px 0;min-height:44px;font-size:clamp(13px,3.65vw,15px)}
 #manual{display:grid;gap:5px;font-size:14px;margin:15px 0}#manual b{width:2.5em}#manual .ico{display:none}
 .toolbar{flex-wrap:wrap;padding:13px 14px;font-size:13px;gap:8px}.tools{color:var(--red);font-size:14px}.screen{height:68svh}.deck{border-radius:16px}.below{font-size:13px}.below button{padding:6px 0}
 #benefits{gap:4px;display:grid;grid-template-columns:repeat(3,1fr);border-radius:19px;margin:20px 0;width:100%}#benefits button{font-size:14px;padding:8px 3px}

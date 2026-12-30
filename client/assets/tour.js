@@ -8,8 +8,7 @@ function api(path,body){
 const manualExamples=[
  ['按团队拆开做表，跨店改期逐个通知。','一份计划安排多个团队，各店单独设置查核条件。'],
  ['拆分抽样表，到了门店重新抄写样本。','上传整本工作簿自动拆分，手机对照样本填写、拍照。'],
- ['逐店合并得分表，再手工整理区域月报。','从全国热力图查看单店排名和失分项。'],
- ['核分、找照片，再粘贴到单店报告。','系统按演示标准计分，自动生成报告，审核人逐项核对。'],
+ ['逐店核分、写报告，再汇总区域月报。','自动计分汇总，点选门店核对失分项。'],
  ['靠邮件催进度，翻附件找当时的回复。','每条异常关联责任人、期限、回复和验收结果。'],
  ['在不同文件和消息里找任务。','按分工查看计划、现场查核、报告和整改待办。']
 ]
@@ -21,8 +20,7 @@ const el=id=>document.getElementById(id),all=q=>[...document.querySelectorAll(q)
 const steps=[
 ['稽核计划','两店排期','store-plans','切到「按门店」查看月历，或点「一个月」比较两个项目组的安排。','M4 5h16v16H4z M8 3v4m8-4v4M4 10h16M8 14h2m4 0h2m-8 3h2'],
 ['现场查核','手机填写','store-sessions/8/onsite','苏州园区测试店 · 点「切换专项」或选择左侧清单，查看扣分标准和现场记录。','M8 5H4v4m12-4h4v4M4 15v4h4m12-4v4h-4M8 12l3 3 5-6'],
-['整体报告','全国与区域','report-center','点「门店热力图」查看单店排名和失分项，或展开「管理简报与问数」分析所选门店。','M3 3v18h18M7 16v-5m5 5V6m5 10V9'],
-['单店报告','计分明细','store-reports?id=2','苏州园区测试店 · 查看扣分项目和风险分布，点「查看整改」追踪同一项异常。','M5 3h10l4 4v14H5zM14 3v5h5M9 17v-4m3 4v-7m3 7v-2'],
+['稽核报告','全国与单店','report-center','输入店名，或从热力图、门店排名进入单店报告。','M3 3v18h18M7 16v-5m5 5V6m5 10V9'],
 ['整改跟进','进度与凭证','store-remediations','在整改清单打开苏州园区测试店的记录，或切换到「进度分析」查看分区进度。','M21 12a9 9 0 1 1-4-7M21 4L11 14l-3-3'],
 ['工作台','全部待办','workbench','从待办选择一项工作，或打开业务导航探索其他模块。','M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z']]
 function tabs(id,labels,cb){let box=el(id);labels.forEach((x,i)=>{let b=document.createElement('button');b.textContent=x;b.onclick=()=>{if(cb(i)!==false)select(id,i)};box.append(b)});box.firstElementChild.click()}
@@ -34,7 +32,7 @@ function visitHeat(){
  if(!show(2,true))return
  select('modules',2)
  if(el('head').classList.contains('touring'))endGuide()
- el('hint').textContent='点色块看单店排名和失分项。向上滚动可调整大区、轮次或展开问数。'
+ el('hint').textContent='点选门店，查看单店报告、排名和失分项。向上滚动可调整筛选条件。'
  pageTo('deck')
 }
 function show(i,heat=false){if(!ask())return false;idx=i;edited=false;showManual(i);el('hint').textContent=steps[i][3];frame.src='/zhixun-demo/pages/field/'+steps[i][2].replace(/^([^?]+)/,'$1/')+(steps[i][2].includes('?')?'&':'?')+'v=0ad2dcd05f'+(i===2&&heat?'&view=heat':'');el('separate').href=location.origin+frame.getAttribute('src');return true}
@@ -45,16 +43,16 @@ function device(m){el('screen').classList.toggle('mobile',m);all('.device button
 function expand(){let on=el('deck').classList.toggle('full');el('expand').textContent=on?'退出全屏':'全屏操作';document.body.style.overflow=on?'hidden':''}
 function esc(e){if(e.key==='Escape'&&el('deck').classList.contains('full'))expand()}
 document.addEventListener('keydown',esc);frame.addEventListener('load',()=>{try{frame.contentDocument.addEventListener('keydown',esc)}catch{}})
-function go(i){el('movie').pause();if(i===idx&&frame.contentWindow?.location.pathname+frame.contentWindow?.location.search!==frame.getAttribute('src').replace(/\/(?=\?|$)/,'')){if(!show(i))return}if(i!==idx)el('modules').querySelector('[data-module="'+i+'"]').click();if(idx===i)el('try').scrollIntoView()}
-const flowOrder=[0,1,3,4,2,5]
-flowOrder.forEach(i=>{
+function go(i){el('movie').pause();if(i===idx&&(i===2||frame.contentWindow?.location.pathname+frame.contentWindow?.location.search!==frame.getAttribute('src').replace(/\/(?=\?|$)/,''))){if(!show(i))return}if(i!==idx)el('modules').querySelector('[data-module="'+i+'"]').click();if(idx===i)el('try').scrollIntoView()}
+steps.forEach(([label],i)=>{
  const b=document.createElement('button')
  b.dataset.module=i
- b.textContent=steps[i][0]
+ b.textContent=label
  b.onclick=()=>{
-   if(!show(i))return
+   const touring=el('head').classList.contains('touring')
+   if(!show(i,touring && i===2))return
    select('modules',i)
-   if(el('head').classList.contains('touring'))syncGuide(flowOrder.indexOf(i))
+   if(touring)syncGuide(i)
  }
  el('modules').appendChild(b)
 })
@@ -188,8 +186,8 @@ async function askData(intent,question=''){
  if(sequence!==serial)return
  plot.after(el('summary'));plot.replaceChildren();plot.className=special?intent:d.intent
  el('headline').textContent=question||apps[i][2]
- drill.textContent=['查看全国报告','查看风险项目','查看整体报告','核对查核记录','打开完整复查建议','进入现场查核','打开整改清单','查看整体报告'][i]+' ›'
- drill.onclick=()=>i===4?window.open('/zhixun-demo/pages/field/report-center/?assist=plan&v=0ad2dcd05f','_blank','noopener'):jump(i===5?1:i===6?4:2)
+ drill.textContent=['查看稽核报告','查看风险项目','查看稽核报告','核对查核记录','打开完整复查建议','进入现场查核','打开整改清单','查看稽核报告'][i]+' ›'
+ drill.onclick=()=>i===4?window.open('/zhixun-demo/pages/field/report-center/?assist=plan&v=0ad2dcd05f','_blank','noopener'):jump(i===5?1:i===6?3:2)
  let summary=d.summary,proof=[d.scope,'2026 年模拟归档',...(d.evidence||[]),...(d.notes||[])].join(' · '),mode=d.mode==='ai'?'模型辅助':'规则分析'
  if(d.intent==='trace'){
  mode='同店同项比对'
@@ -345,8 +343,8 @@ function calc(){
 }
 resetCalc()
 const outcomes=[
- ['quality','能减少多少份退回补正的报告？','报告退回率','份','首次提交报告数','需退回补正的报告','从原始标准到扣分和取证，换一位同事也能复核同一套判断。','按首次提交的报告去重。退回率下降时也要抽查漏检和误判，确认复核尺度一致。',160,20,10,'查看单店扣分依据',3],
- ['closure','逾期整改能减少多少项？','整改逾期率','项','本期到期整改项','到期时未通过验收的整改','将责任人、期限和凭证关联到原始发现，及时追踪待回复和待验收事项。','按同一批到期任务计算。到期后才通过验收的任务仍算逾期，延期审批应单独核对。',200,25,15,'查看整改进度',4]]
+ ['quality','能减少多少份退回补正的报告？','报告退回率','份','首次提交报告数','需退回补正的报告','从原始标准到扣分和取证，换一位同事也能复核同一套判断。','按首次提交的报告去重。退回率下降时也要抽查漏检和误判，确认复核尺度一致。',160,20,10,'选店核对扣分依据',2],
+ ['closure','逾期整改能减少多少项？','整改逾期率','项','本期到期整改项','到期时未通过验收的整改','将责任人、期限和凭证关联到原始发现，及时追踪待回复和待验收事项。','按同一批到期任务计算。到期后才通过验收的任务仍算逾期，延期审批应单独核对。',200,25,15,'查看整改进度',3]]
 for(const [id,title,rate,unit,total,subject,why,method,n,a,b,action,target] of outcomes){
  const root=el(id)
  root.innerHTML='<div><h3>'+title+'</h3><p>'+why+'</p><div class="number" aria-live="polite"><div class="note">'+subject+'</div><strong class="big"></strong> '+unit+' / 期</div><p class="change"></p><button class="inspect">'+action+' ›</button></div><div class="calc"><div class="inputs"></div><div class="line"><small>按总量 × 前后比率之差估算，数量取整。</small><button class="reset">重置</button></div><p class="method">'+method+'</p></div>'
@@ -361,5 +359,5 @@ for(const [id,title,rate,unit,total,subject,why,method,n,a,b,action,target] of o
  root.querySelector('.change').textContent=rate+'从 '+old+'% 到 '+next+'%'+(diff?'，'+(diff>0?'下降':'上升')+Math.abs(diff)+' 个百分点。':'，保持不变。')
  }
  root.querySelector('.reset').onclick=()=>{sliders.forEach((x,i)=>x.value=controls[i][1]);update()}
- root.querySelector('.inspect').onclick=()=>jump(target);update()
+ root.querySelector('.inspect').onclick=target===2?visitHeat:()=>jump(target);update()
 }
