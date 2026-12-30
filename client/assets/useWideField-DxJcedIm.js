@@ -1,0 +1,1 @@
+import{r as a,U as o,m as i}from"./index-Cyze33Ww.js";function d(){const e=window.matchMedia("(min-width: 900px)"),n=a(e.matches),t=()=>{n.value=e.matches};return o(()=>e.addEventListener("change",t)),i(()=>e.removeEventListener("change",t)),n}export{d as u};

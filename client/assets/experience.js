@@ -38,7 +38,7 @@ const guide=[
   ['现场查核','打开「查核说明与扣分标准」，对照手机上的填写要求。'],
   ['单店报告','在已签发的测试报告中，查看扣分依据和关联整改。'],
   ['整改跟进','从整改清单查看责任人和处理进度。'],
-  ['整体报告','在 48 家模拟门店的年度归档中，点选大区，比较区域表现。']
+  ['整体报告','打开「门店热力图」，点一家店，看全国排名和主要失分项。']
 ]
 let guidePos=-1
 function syncGuide(n){
@@ -127,7 +127,7 @@ function routeHash(){
  const id=location.hash.slice(1)
  if(id==='ai')pageTo('ai')
  else if(id==='dual'||id==='why')pageTo('story')
- else if(id==='reports')jump(2)
+ else if(id==='heat')visitHeat();else if(id==='reports'){if(idx===2){if(show(2))pageTo('try')}else jump(2)}
  else if(id==='quick')stepGuide(0)
  else if(['gallery','film','risk','reuse','security','try','value','story','top'].includes(id))pageTo(id)
 }
@@ -136,7 +136,7 @@ if(location.hash){
  const initial=location.hash
  let interrupted=false
  for(const key of ['wheel','touchstart','pointerdown','keydown','hashchange'])window.addEventListener(key,()=>interrupted=true,{once:true})
- const initialSection={quick:'try',reports:'try',dual:'story',why:'story'}[initial.slice(1)]||initial.slice(1)
+ const initialSection={quick:'try',reports:'try',heat:'deck',dual:'story',why:'story'}[initial.slice(1)]||initial.slice(1)
  const place=()=>{if(!interrupted&&location.hash===initial)el(initialSection)?.scrollIntoView({behavior:'instant',block:'start'})}
  requestAnimationFrame(()=>{if(!interrupted){routeHash();place()}})
  window.addEventListener('load',()=>{
@@ -165,7 +165,7 @@ tabs('scenes',['全国看板','稽核计划','单店报告'],i=>{
  const [file,target]=[['report',2],['plan',0],['single',3]][i]
  el('heroReport').hidden=!!i
  el('deckpic').hidden=!i
- if(i)el('deckpic').src='/zhixun-demo/shots/'+file+'.png'
+ if(i)el('deckpic').src='/zhixun-demo/shots/'+file+'.png?v=0ad2dcd05f'
  el('picture').onclick=()=>jump(target)
  el('picture').setAttribute('aria-label','打开'+steps[target][0])
  if(!reduced.matches&&i)el('deckpic').animate([{opacity:.2,transform:'scale(1.035)'},{opacity:1,transform:'none'}],{duration:440})

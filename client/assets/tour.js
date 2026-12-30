@@ -8,7 +8,7 @@ function api(path,body){
 const manualExamples=[
  ['按团队拆开做表，跨店改期逐个通知。','一份计划安排多个团队，各店单独设置查核条件。'],
  ['拆分抽样表，到了门店重新抄写样本。','上传整本工作簿自动拆分，手机对照样本填写、拍照。'],
- ['逐店合并得分表，再手工整理区域月报。','按大区、月份和项目汇总，从全国点进单店。'],
+ ['逐店合并得分表，再手工整理区域月报。','从全国热力图查看单店排名和失分项。'],
  ['核分、找照片，再粘贴到单店报告。','系统按演示标准计分，自动生成报告，审核人逐项核对。'],
  ['靠邮件催进度，翻附件找当时的回复。','每条异常关联责任人、期限、回复和验收结果。'],
  ['在不同文件和消息里找任务。','按分工查看计划、现场查核、报告和整改待办。']
@@ -21,16 +21,23 @@ const el=id=>document.getElementById(id),all=q=>[...document.querySelectorAll(q)
 const steps=[
 ['稽核计划','两店排期','store-plans','切到「按门店」查看月历，或点「一个月」比较两个项目组的安排。','M4 5h16v16H4z M8 3v4m8-4v4M4 10h16M8 14h2m4 0h2m-8 3h2'],
 ['现场查核','手机填写','store-sessions/8/onsite','苏州园区测试店 · 点「切换专项」或选择左侧清单，查看扣分标准和现场记录。','M8 5H4v4m12-4h4v4M4 15v4h4m12-4v4h-4M8 12l3 3 5-6'],
-['整体报告','全国与区域','report-center','切换大区、月份，点「门店排名」查看单店得分。展开「管理简报与问数」生成模拟分析。','M3 3v18h18M7 16v-5m5 5V6m5 10V9'],
+['整体报告','全国与区域','report-center','点「门店热力图」查看单店排名和失分项，或展开「管理简报与问数」分析所选门店。','M3 3v18h18M7 16v-5m5 5V6m5 10V9'],
 ['单店报告','计分明细','store-reports?id=2','苏州园区测试店 · 查看扣分项目和风险分布，点「查看整改」追踪同一项异常。','M5 3h10l4 4v14H5zM14 3v5h5M9 17v-4m3 4v-7m3 7v-2'],
-['整改跟进','进度与凭证','store-remediations','在整改清单打开苏州测试店的记录，或切换到「进度分析」查看分区进度。','M21 12a9 9 0 1 1-4-7M21 4L11 14l-3-3'],
+['整改跟进','进度与凭证','store-remediations','在整改清单打开苏州园区测试店的记录，或切换到「进度分析」查看分区进度。','M21 12a9 9 0 1 1-4-7M21 4L11 14l-3-3'],
 ['工作台','全部待办','workbench','从待办选择一项工作，或打开业务导航探索其他模块。','M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z']]
 function tabs(id,labels,cb){let box=el(id);labels.forEach((x,i)=>{let b=document.createElement('button');b.textContent=x;b.onclick=()=>{if(cb(i)!==false)select(id,i)};box.append(b)});box.firstElementChild.click()}
 function select(id,i){if(id==="modules"){all("#modules button").forEach(b=>b.setAttribute("aria-pressed",Number(b.dataset.module)===i));return}[...el(id).children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i))}
 let idx=-1,edited=false
 const frame=el('live')
 function ask(){return !edited||confirm('切换将离开当前页面。请确认已保存需要保留的测试记录。')}
-function show(i){if(!ask())return false;idx=i;edited=false;showManual(i);el('hint').textContent=steps[i][3];frame.src='/zhixun-demo/pages/field/'+steps[i][2].replace(/^([^?]+)/,'$1/');el('separate').href=location.origin+frame.getAttribute('src');return true}
+function visitHeat(){
+ if(!show(2,true))return
+ select('modules',2)
+ if(el('head').classList.contains('touring'))endGuide()
+ el('hint').textContent='点色块看单店排名和失分项。向上滚动可调整大区、轮次或展开问数。'
+ pageTo('deck')
+}
+function show(i,heat=false){if(!ask())return false;idx=i;edited=false;showManual(i);el('hint').textContent=steps[i][3];frame.src='/zhixun-demo/pages/field/'+steps[i][2].replace(/^([^?]+)/,'$1/')+(steps[i][2].includes('?')?'&':'?')+'v=0ad2dcd05f'+(i===2&&heat?'&view=heat':'');el('separate').href=location.origin+frame.getAttribute('src');return true}
 el('separate').addEventListener('click',()=>{try{const u=frame.contentWindow.location;if(u.origin===location.origin&&u.pathname.startsWith('/zhixun-demo/pages/field/'))el('separate').href=u.href}catch{}})
 function reloadStep(){show(idx)}
 frame.onload=()=>{try{frame.contentDocument.addEventListener('input',()=>{if(!frame.contentWindow.location.pathname.endsWith("report-center") && frame.contentDocument.activeElement?.closest("form,textarea,[contenteditable]"))edited=true},true)}catch{}}
@@ -182,7 +189,7 @@ async function askData(intent,question=''){
  plot.after(el('summary'));plot.replaceChildren();plot.className=special?intent:d.intent
  el('headline').textContent=question||apps[i][2]
  drill.textContent=['查看全国报告','查看风险项目','查看整体报告','核对查核记录','打开完整复查建议','进入现场查核','打开整改清单','查看整体报告'][i]+' ›'
- drill.onclick=()=>i===4?window.open('/zhixun-demo/pages/field/report-center?assist=plan','_blank','noopener'):jump(i===5?1:i===6?4:2)
+ drill.onclick=()=>i===4?window.open('/zhixun-demo/pages/field/report-center/?assist=plan&v=0ad2dcd05f','_blank','noopener'):jump(i===5?1:i===6?4:2)
  let summary=d.summary,proof=[d.scope,'2026 年模拟归档',...(d.evidence||[]),...(d.notes||[])].join(' · '),mode=d.mode==='ai'?'模型辅助':'规则分析'
  if(d.intent==='trace'){
  mode='同店同项比对'

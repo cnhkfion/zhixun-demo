@@ -7,7 +7,7 @@
     [1, 'field', '现场查核', '到店，直接开查。', '对照预选样本，逐项记录异常。'],
     [3, 'single', '单店报告', '每一分，都有依据。', '从单店成绩回看扣分明细。'],
     [4, 'fix', '整改跟进', '整改，追到最后一步。', '核对回复和凭证，再决定是否验收。'],
-    [2, 'report', '整体报告', '换个尺度，看全国。', '比较区域表现，找出反复失分的项目。'],
+    [2, 'report', '整体报告', '全国表现，一图看清。', '从门店热力图查看单店排名和失分项。'],
     [5, 'desk', '工作台', '今天，先做哪一件？', '从工作台接着处理待办。']
   ]
   const css = document.createElement('style')
@@ -74,7 +74,7 @@
         <small>${label}</small>
         <strong>${title}</strong>
         <span>${subtitle}</span>
-        <img loading="lazy" src="/zhixun-demo/shots/${image}.png" alt="" draggable="false">
+        <img loading="lazy" src="/zhixun-demo/shots/${image}.png?v=0ad2dcd05f" alt="" draggable="false">
         <b aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></b>
       </button>`).join('')}
     </div>`
@@ -98,7 +98,7 @@
   rail.addEventListener('scroll', update, { passive: true })
   window.addEventListener('resize', update, { passive: true })
   cards.forEach((card, idx) => {
-    card.onclick = () => window.jump(Number(card.dataset.step))
+    card.onclick = () => Number(card.dataset.step)===2 ? window.visitHeat() : window.jump(Number(card.dataset.step))
     card.onkeydown = event => {
       const to = { ArrowRight: idx + 1, ArrowLeft: idx - 1, Home: 0, End: cards.length - 1 }[event.key]
       if (to === undefined || !cards[to]) return

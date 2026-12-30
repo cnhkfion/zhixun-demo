@@ -1,0 +1,1 @@
+import{O as i,aF as o}from"./index-Cyze33Ww.js";const r=()=>i("/ai/status");function e(t,a){if(!["portfolio","review","field"].includes(t))throw new Error("未知辅助功能");return o("/ai/"+t,a)}export{e as a,r as b};
